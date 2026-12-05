@@ -136,6 +136,20 @@
       width: 100%;
     }
 
+    @media (max-width: 1100px) {
+      .navbar {
+        padding: 0 1.25rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .logo img {
+        height: 64px;
+      }
+    }
+
     /* Hero Section */
     #hero {
       min-height: 100vh;
@@ -143,16 +157,139 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 8rem 2rem 0rem;
+      padding: 8rem 2rem 4rem;
       position: relative;
       color: white;
+      isolation: isolate;
+      overflow: hidden;
     }
 
     .hero-content {
-      max-width: 900px;
+      max-width: 940px;
       margin: 0 auto;
       position: relative;
       z-index: 10;
+    }
+
+    @media (min-width: 992px) {
+      #hero {
+        padding: 8rem 3rem 4rem;
+      }
+
+      #hero .hero-content {
+        display: grid;
+        grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+        grid-template-areas:
+          "portrait eyebrow"
+          "portrait title"
+          "portrait role"
+          "portrait subtitle"
+          "portrait highlights"
+          "portrait actions"
+          "portrait music"
+          "portrait scroll";
+        align-items: center;
+        column-gap: clamp(2.5rem, 5vw, 5rem);
+        max-width: 1160px;
+        text-align: left;
+      }
+
+      #hero .profile-photo-container {
+        grid-area: portrait;
+        margin: 0;
+      }
+
+      #hero .profile-photo {
+        width: min(340px, 100%);
+        height: auto;
+        aspect-ratio: 1;
+      }
+
+      #hero .profile-photo-container::before {
+        top: 50%;
+        width: min(380px, 112%);
+        height: auto;
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+      }
+
+      @keyframes pulse {
+        0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+        50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.3; }
+      }
+
+      #hero .hero-eyebrow {
+        grid-area: eyebrow;
+        margin: 0 0 0.25rem;
+      }
+
+      #hero .hero-title {
+        grid-area: title;
+        margin: 0 0 0.35rem;
+        font-size: clamp(2.8rem, 4vw, 3.5rem);
+      }
+
+      #hero .hero-role {
+        grid-area: role;
+        margin-bottom: 0.5rem;
+      }
+
+      #hero .hero-subtitle {
+        grid-area: subtitle;
+        margin: 0;
+      }
+
+      #hero .hero-highlights {
+        grid-area: highlights;
+        justify-content: flex-start;
+        margin-top: 1rem;
+      }
+
+      #hero .hero-actions {
+        grid-area: actions;
+        justify-content: flex-start;
+        margin-top: 1.25rem;
+      }
+
+      #hero .music-control.hero-center {
+        grid-area: music;
+        justify-content: flex-start;
+        margin: 1.25rem 0 0;
+      }
+
+      #hero .hero-scroll-cue {
+        grid-area: scroll;
+        align-items: flex-start;
+        margin-top: 1rem;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0 auto 0.9rem;
+      color: #d7c6ff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .hero-eyebrow::before,
+    .hero-eyebrow::after {
+      content: '';
+      width: 1.5rem;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent));
+    }
+
+    .hero-eyebrow::after {
+      transform: rotate(180deg);
     }
 
     .profile-photo-container {
@@ -200,6 +337,28 @@
       50% { transform: translateX(-50%) scale(1.1); opacity: 0.3; }
     }
 
+    .hero-role {
+      min-height: 1.8em;
+      margin: 0 0 0.65rem;
+      color: #43e6ee;
+      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+      font-weight: 700;
+    }
+
+    .hero-role-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      margin-left: 0.2rem;
+      vertical-align: -0.12em;
+      background: var(--accent);
+      animation: hero-cursor-blink 0.8s steps(2, start) infinite;
+    }
+
+    @keyframes hero-cursor-blink {
+      to { visibility: hidden; }
+    }
+
     h1.hero-title {
       font-size: 3.5rem;
       font-weight: 800;
@@ -212,15 +371,56 @@
     }
 
     .hero-subtitle {
-      font-size: 1.5rem;
+      font-size: 1.2rem;
       font-weight: 400;
-      margin-bottom: 2rem;
-      max-width: 700px;
+      margin-bottom: 1.25rem;
+      max-width: 720px;
       margin-left: auto;
       margin-right: auto;
+      color: rgba(255, 255, 255, 0.88);
     }
 
-  
+    .hero-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      margin: 1.5rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .hero-highlights li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.9rem;
+      border: 1px solid rgba(215, 198, 255, 0.22);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.055);
+      color: #f3edff;
+      font-size: 0.88rem;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .hero-highlights li:hover {
+      transform: translateY(-3px);
+      border-color: rgba(67, 230, 238, 0.6);
+      background: rgba(67, 230, 238, 0.1);
+    }
+
+    .hero-highlights i {
+      color: #43e6ee;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
     .highlight {
       font-weight: 700;
       position: relative;
@@ -256,9 +456,20 @@
       text-decoration: none;
       transition: all 0.3s ease;
       box-shadow: 0 10px 20px rgba(124, 77, 255, 0.3);
-      margin-top: 2rem;
+      margin-top: 0;
       position: relative;
       overflow: hidden;
+    }
+
+    .cta-button.cta-secondary {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: none;
+    }
+
+    .cta-button.cta-secondary:hover {
+      border-color: rgba(67, 230, 238, 0.7);
+      background: rgba(67, 230, 238, 0.13);
     }
 
     .cta-button:hover {
@@ -280,6 +491,96 @@
 
     .cta-button:hover::before {
       left: 100%;
+    }
+
+    .cta-button:focus-visible,
+    .music-control .bars:focus-visible,
+    .hero-scroll-cue:focus-visible {
+      outline: 3px solid #43e6ee;
+      outline-offset: 4px;
+    }
+
+    .hero-scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 2.25rem;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    .hero-scroll-cue:hover {
+      color: #43e6ee;
+    }
+
+    .hero-scroll-cue i {
+      animation: hero-scroll-bob 1.5s ease-in-out infinite;
+    }
+
+    @keyframes hero-scroll-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    @media (max-width: 576px) {
+      #hero {
+        min-height: auto;
+        padding: 7rem 1.2rem 3rem;
+      }
+
+      .profile-photo {
+        width: min(250px, 72vw);
+        height: min(250px, 72vw);
+      }
+
+      .profile-photo-container::before {
+        width: min(290px, 84vw);
+        height: min(290px, 84vw);
+      }
+
+      h1.hero-title {
+        font-size: clamp(2.4rem, 11vw, 3.2rem);
+      }
+
+      .hero-subtitle {
+        font-size: 1.05rem;
+      }
+
+      .hero-highlights li {
+        font-size: 0.8rem;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 290px;
+        margin-right: auto;
+        margin-left: auto;
+      }
+
+      .hero-actions .cta-button {
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      #hero *,
+      #hero *::before,
+      #hero *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     /* Skills Section Styles */
@@ -778,11 +1079,38 @@
       display: flex;
       align-items: flex-end;
       gap: 10px;
+      padding: 0.35rem 0.55rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      cursor: pointer;
       height: 28px;
       position: static;
       transform: none;
       opacity: 0.8;
       transition: opacity 0.2s;
+    }
+
+    .music-control.hero-center .bars:hover {
+      opacity: 1;
+      border-color: rgba(67, 230, 238, 0.6);
+    }
+
+    .music-control.hero-center .bars:disabled {
+      cursor: not-allowed;
+    }
+
+    .hero-visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
     .music-control.hero-center .bars span {
       display: block;
@@ -1035,29 +1363,46 @@
       <div class="profile-photo-container animate-slide-up">
         <img src="/_DSC5337.JPG" alt="Himanshu Singh" class="profile-photo" />
       </div>
+      <p class="hero-eyebrow">AI · ML · Web</p>
+      <h1 class="hero-title animate-slide-up delay-1">Himanshu Singh</h1>
+      <p class="hero-role" aria-label="AI and machine learning enthusiast, healthcare technology enthusiast, and web developer">
+        <span id="hero-role-text" aria-hidden="true">AI &amp; Machine Learning Enthusiast</span><span class="hero-role-cursor" aria-hidden="true"></span>
+      </p>
+      <p class="hero-subtitle animate-slide-up delay-2">
+        I build thoughtful solutions across AI, machine learning, and web development.
+      </p>
+      <ul class="hero-highlights" aria-label="Areas of interest">
+        <li><i class="fas fa-brain" aria-hidden="true"></i> AI &amp; Machine Learning</li>
+        <li><i class="fas fa-heartbeat" aria-hidden="true"></i> Healthcare Technology</li>
+        <li><i class="fas fa-code" aria-hidden="true"></i> Web Development</li>
+      </ul>
+      <div class="hero-actions animate-slide-up delay-3">
+        <a href="projects.html" class="cta-button">
+          <i class="fas fa-arrow-right" aria-hidden="true"></i> View My Work
+        </a>
+        <a href="contact.html" class="cta-button cta-secondary">
+          <i class="fas fa-paper-plane" aria-hidden="true"></i> Get in Touch
+        </a>
+      </div>
       <div class="music-control hero-center">
-        <div class="bars" id="music-bars" style="cursor:pointer;">
+        <button type="button" class="bars paused" id="music-bars" aria-label="Play background music" aria-pressed="false">
           <span></span><span></span><span></span><span></span><span></span>
-        </div>
+        </button>
+        <span class="hero-visually-hidden" id="music-status" role="status" aria-live="polite"></span>
         <audio id="background-music" loop>
           <source src="assets/music/portfolio-harmony-221983.mp3" type="audio/mp3" />
           Your browser does not support the audio element.
         </audio>
       </div>
-      <h1 class="hero-title animate-slide-up delay-1">Himanshu Singh</h1>
-      <p class="hero-subtitle animate-slide-up delay-2">
-        <span class="highlight">AI</span>, <span class="highlight">ML</span>, 
-        <span class="highlight">healthcare</span>, and <span class="highlight">web development</span> 
-        enthusiast—crafting innovative, real-world solutions that make an impact.
-      </p>
-      <a href="projects.html" class="cta-button animate-slide-up delay-3">
-        <i class="fas fa-arrow-right"></i> View My Work
+      <a class="hero-scroll-cue" href="#skills-section" aria-label="Scroll to explore my skills">
+        <span>Scroll to explore</span>
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
       </a>
     </div>
   </section>
 
   <!-- Skills Section -->
-  <section class="skills-section" data-aos="fade-up">
+  <section class="skills-section" id="skills-section" data-aos="fade-up">
     <h3>My Skills</h3>
     <div class="wrapper">
       <div class="inner" style="--quantity:7;">
@@ -1507,6 +1852,48 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script>
+    // Rotate the hero role without exposing its character-by-character updates to assistive technology.
+    const heroRoleText = document.getElementById('hero-role-text');
+    const heroRoles = [
+      'AI & Machine Learning Enthusiast',
+      'Healthcare Technology Enthusiast',
+      'Web Developer'
+    ];
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (heroRoleText && !prefersReducedMotion) {
+      let roleIndex = 0;
+      let characterIndex = heroRoles[roleIndex].length;
+      let deletingRole = true;
+
+      function animateHeroRole() {
+        const role = heroRoles[roleIndex];
+
+        if (deletingRole) {
+          characterIndex -= 1;
+          heroRoleText.textContent = role.slice(0, characterIndex);
+          if (characterIndex === 0) {
+            deletingRole = false;
+            roleIndex = (roleIndex + 1) % heroRoles.length;
+            window.setTimeout(animateHeroRole, 250);
+            return;
+          }
+        } else {
+          characterIndex += 1;
+          heroRoleText.textContent = heroRoles[roleIndex].slice(0, characterIndex);
+          if (characterIndex === heroRoles[roleIndex].length) {
+            deletingRole = true;
+            window.setTimeout(animateHeroRole, 1800);
+            return;
+          }
+        }
+
+        window.setTimeout(animateHeroRole, deletingRole ? 45 : 85);
+      }
+
+      window.setTimeout(animateHeroRole, 2200);
+    }
+
     // Header scroll effect
     window.addEventListener('scroll', function() {
       const header = document.getElementById('header');
@@ -1539,6 +1926,7 @@
     document.addEventListener("DOMContentLoaded", function() {
       const musicBars = document.getElementById('music-bars');
       const music = document.getElementById('background-music');
+      const musicStatus = document.getElementById('music-status');
       
       // Initial state
       music.pause();
@@ -1548,18 +1936,24 @@
         if (music.paused) {
           musicBars.classList.remove('playing');
           musicBars.classList.add('paused');
+          musicBars.setAttribute('aria-label', 'Play background music');
+          musicBars.setAttribute('aria-pressed', 'false');
         } else {
           musicBars.classList.add('playing');
           musicBars.classList.remove('paused');
+          musicBars.setAttribute('aria-label', 'Pause background music');
+          musicBars.setAttribute('aria-pressed', 'true');
         }
       }
 
       musicBars.addEventListener('click', function() {
         if (music.paused) {
           music.play().then(() => {
+            musicStatus.textContent = '';
             updateBars();
           }).catch(() => {
-            // Autoplay policy block
+            musicStatus.textContent = 'Background music could not be played.';
+            updateBars();
           });
         } else {
           music.pause();
@@ -1567,16 +1961,12 @@
         }
       });
 
-      // Keyboard accessibility (Enter/Space)
-      musicBars.setAttribute('tabindex', '0');
-      musicBars.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          musicBars.click();
-        }
-      });
-
       music.addEventListener('play', updateBars);
       music.addEventListener('pause', updateBars);
+      music.addEventListener('error', function() {
+        musicStatus.textContent = 'Background music could not be loaded.';
+        updateBars();
+      });
       music.addEventListener('ended', function() {
         music.currentTime = 0;
         updateBars();

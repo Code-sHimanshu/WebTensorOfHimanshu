@@ -39,6 +39,14 @@ This is my personal digital portfolio showcasing my journey, skills, and achieve
 - Responsive Design
 - Modern UI/UX Practices
 
+## 🖼️ Updating the Gallery
+
+Add `.jpg`, `.jpeg`, `.png`, `.gif`, or `.webp` photos to `assets/gallery/highlights/`.
+The Netlify build scans that folder and regenerates `gallery-manifest.json`, so new
+photos appear at the top of the gallery after the next deploy without editing `gallery.html`.
+New files are placed first, while existing photos keep their previous order.
+To regenerate the manifest locally, run `node scripts/generate-gallery-manifest.js`.
+
 ## 📱 Pages
 
 - 🏠 [Home](https://itszhimanshusingh.netlify.app/)
@@ -59,7 +67,4 @@ This project is licensed under the MIT License.
 
 ---
 ⭐ Star this repository if you like it!
-
-
-
 

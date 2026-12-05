@@ -184,9 +184,55 @@
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 2.5rem;
     }
+
+    .gallery-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin: -1rem 0 1.5rem;
+    }
+
+    .gallery-search {
+      width: min(100%, 360px);
+      padding: 0.8rem 1rem;
+      border: 1px solid rgba(124, 77, 255, 0.35);
+      border-radius: 999px;
+      outline: none;
+      background: rgba(26, 0, 51, 0.72);
+      color: var(--light);
+      font: inherit;
+    }
+
+    .gallery-search:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 219, 222, 0.16);
+    }
+
+    .gallery-status {
+      color: rgba(248, 249, 250, 0.72);
+      font-size: 0.9rem;
+      text-align: right;
+    }
+
+    .gallery-visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
     
     .gallery-item {
+      width: 100%;
       background: rgba(26, 0, 51, 0.6);
+      color: inherit;
+      font: inherit;
+      text-align: center;
       border-radius: 16px;
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
       padding: 1.5rem;
@@ -198,6 +244,15 @@
       position: relative;
       overflow: hidden;
       border: 1px solid rgba(124, 77, 255, 0.2);
+    }
+
+    .gallery-item[hidden] {
+      display: none;
+    }
+
+    .gallery-item:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
     }
     
     .gallery-item:before {
@@ -258,19 +313,6 @@
       height: auto;
     }
     
-    .gallery-caption {
-      margin-top: 0.8rem;
-      text-align: center;
-      font-size: 1.2rem;
-      font-weight: 500;
-      color: var(--light);
-      transition: color 0.3s ease;
-    }
-    
-    .gallery-item:hover .gallery-caption {
-      color: var(--secondary);
-    }
-    
     /* Lightbox Modal */
     .lightbox {
       display: none;
@@ -315,8 +357,12 @@
       position: absolute;
       top: -40px;
       right: 0;
+      padding: 0.1rem 0.5rem;
+      border: 0;
+      background: transparent;
       color: white;
       font-size: 2rem;
+      line-height: 1;
       cursor: pointer;
       transition: color 0.3s ease;
     }
@@ -372,6 +418,19 @@
       .gallery-grid {
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
         gap: 1.5rem;
+      }
+
+      .gallery-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .gallery-search {
+        width: 100%;
+      }
+
+      .gallery-status {
+        text-align: left;
       }
       
       .gallery-item {
@@ -495,8 +554,13 @@
   <!-- Gallery Container -->
   <div class="gallery-container">
     <h1 class="gallery-title">My Journey Gallery</h1>
+    <div class="gallery-toolbar">
+      <label class="gallery-visually-hidden" for="gallery-search">Search photos</label>
+      <input id="gallery-search" class="gallery-search" type="search" placeholder="Search photos by filename..." autocomplete="off">
+      <p class="gallery-status" id="gallery-status" role="status" aria-live="polite">Loading photos…</p>
+    </div>
     <div class="gallery-grid">
-      <!-- Gallery items will be dynamically populated by JavaScript -->
+      <!-- Gallery photos are loaded from the generated gallery manifest. -->
     </div>
   </div>
 
@@ -513,8 +577,8 @@
   </button>
 
   <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox">
-    <span class="lightbox-close">&times;</span>
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" aria-label="Close photo">&times;</button>
     <div class="lightbox-content">
       <img id="lightbox-img" class="lightbox-img" style="display:none;">
       <video id="lightbox-video" class="lightbox-video" controls style="display:none;">
@@ -525,230 +589,129 @@
   </div>
 
   <script>
-    // Gallery data
-    const galleryItems = [
-      { type: 'image', src: 'assets/gallery/highlights/1.JPG', caption: 'Image 1' },
-      { type: 'image', src: 'assets/gallery/highlights/1.3.JPG', caption: 'Image 3' },
-      { type: 'image', src: 'assets/gallery/highlights/2.JPG', caption: 'Image 4' },
-      { type: 'image', src: 'assets/gallery/highlights/2.1.JPG', caption: 'Image 5' },
-      { type: 'image', src: 'assets/gallery/highlights/2.3.JPG', caption: 'Image 6' },
-      { type: 'image', src: 'assets/gallery/highlights/2.4.JPG', caption: 'Image 7' },
-      { type: 'image', src: 'assets/gallery/highlights/2.5.JPG', caption: 'Image 8' },
-      { type: 'image', src: 'assets/gallery/highlights/2.7.JPG', caption: 'Image 10' },
-      { type: 'image', src: 'assets/gallery/highlights/3.JPG', caption: 'Image 11' },
-      { type: 'image', src: 'assets/gallery/highlights/3.1.JPG', caption: 'Image 12' },
-      { type: 'image', src: 'assets/gallery/highlights/3.2.JPG', caption: 'Image 13' },
-      { type: 'image', src: 'assets/gallery/highlights/3.7.JPG', caption: 'Image 15' },
-      { type: 'image', src: 'assets/gallery/highlights/4.JPG', caption: 'Image 16' },
-      { type: 'image', src: 'assets/gallery/highlights/4.1.JPG', caption: 'Image 17' },
-      { type: 'image', src: 'assets/gallery/highlights/4.4.JPG', caption: 'Image 18' },
-      { type: 'image', src: 'assets/gallery/highlights/6.JPG', caption: 'Image 19' },
-      { type: 'image', src: 'assets/gallery/highlights/7.2.JPG', caption: 'Image 21' }, 
-      { type: 'image', src: 'assets/gallery/highlights/8.JPG', caption: 'Image 23' }, 
-      { type: 'image', src: 'assets/gallery/highlights/8.2.JPG', caption: 'Image 24' }, 
-      { type: 'image', src: 'assets/gallery/highlights/9.JPG', caption: 'Image 25' },
-      { type: 'image', src: 'assets/gallery/highlights/10.JPG', caption: 'Image 26' },
-      { type: 'image', src: 'assets/gallery/highlights/11.JPG', caption: 'Image 27' },
-      { type: 'image', src: 'assets/gallery/highlights/12.JPG', caption: 'Image 28' },
-      { type: 'image', src: 'assets/gallery/highlights/13.JPG', caption: 'Image 29' },
-      { type: 'image', src: 'assets/gallery/highlights/14.JPG', caption: 'Image 30' },
-      { type: 'image', src: 'assets/gallery/highlights/15.JPG', caption: 'Image 31' },
-      { type: 'image', src: 'assets/gallery/highlights/16.JPG', caption: 'Image 32' },
-      { type: 'image', src: 'assets/gallery/highlights/17.JPG', caption: 'Image 33' },
-      { type: 'image', src: 'assets/gallery/highlights/20.JPG', caption: 'Image 34' },
-      { type: 'image', src: 'assets/gallery/highlights/21.JPG', caption: 'Image 35' },
-      { type: 'image', src: 'assets/gallery/highlights/23.JPG', caption: 'Image 36' },
-      { type: 'image', src: 'assets/gallery/highlights/25.JPG', caption: 'Image 37' },
-      { type: 'image', src: 'assets/gallery/highlights/30.JPG', caption: 'Image 39' },
-      { type: 'image', src: 'assets/gallery/highlights/32.JPG', caption: 'Image 40' },
-      { type: 'image', src: 'assets/gallery/highlights/33.JPG', caption: 'Image 41' },
-      { type: 'image', src: 'assets/gallery/highlights/35.JPG', caption: 'Image 42' },
-      { type: 'image', src: 'assets/gallery/highlights/38.JPG', caption: 'Image 43' },
-      { type: 'image', src: 'assets/gallery/highlights/41.JPG', caption: 'Image 44' },
-      { type: 'image', src: 'assets/gallery/highlights/44.JPG', caption: 'Image 45' },
-      { type: 'image', src: 'assets/gallery/highlights/54.JPG', caption: 'Image 46' },
-      { type: 'image', src: 'assets/gallery/highlights/55.JPG', caption: 'Image 47' },
-      { type: 'image', src: 'assets/gallery/highlights/56.JPG', caption: 'Image 48' },
-      { type: 'image', src: 'assets/gallery/highlights/57.JPG', caption: 'Image 49' },
-      { type: 'image', src: 'assets/gallery/highlights/58.JPG', caption: 'Image 50' },
-      { type: 'image', src: 'assets/gallery/highlights/59.JPG', caption: 'Image 51' },
-      { type: 'image', src: 'assets/gallery/highlights/60.JPG', caption: 'Image 52' },
-      { type: 'image', src: 'assets/gallery/highlights/61.JPG', caption: 'Image 53' },
-      { type: 'image', src: 'assets/gallery/highlights/98.JPG', caption: 'Image 54' },
-      { type: 'image', src: 'assets/gallery/highlights/63.JPG', caption: 'Image 55' },
-      { type: 'image', src: 'assets/gallery/highlights/64.JPG', caption: 'Image 56' },
-      { type: 'image', src: 'assets/gallery/highlights/65.JPG', caption: 'Image 57' },
-      { type: 'image', src: 'assets/gallery/highlights/66.JPG', caption: 'Image 58' },
-      { type: 'image', src: 'assets/gallery/highlights/67.JPG', caption: 'Image 59' },
-      { type: 'image', src: 'assets/gallery/highlights/68.JPG', caption: 'Image 60' },
-      { type: 'image', src: 'assets/gallery/highlights/69.JPG', caption: 'Image 61' },
-      { type: 'image', src: 'assets/gallery/highlights/70.JPG', caption: 'Image 62' },
-      { type: 'image', src: 'assets/gallery/highlights/71.JPG', caption: 'Image 63' },
-      { type: 'image', src: 'assets/gallery/highlights/72.JPG', caption: 'Image 64' },
-      { type: 'image', src: 'assets/gallery/highlights/73.JPG', caption: 'Image 65' },
-      { type: 'image', src: 'assets/gallery/highlights/74.JPG', caption: 'Image 66' },
-      { type: 'image', src: 'assets/gallery/highlights/75.JPG', caption: 'Image 67' },
-      { type: 'image', src: 'assets/gallery/highlights/76.JPG', caption: 'Image 68' },
-      { type: 'image', src: 'assets/gallery/highlights/77.JPG', caption: 'Image 69' },
-      { type: 'image', src: 'assets/gallery/highlights/78.JPG', caption: 'Image 70' },
-      { type: 'image', src: 'assets/gallery/highlights/79.JPG', caption: 'Image 71' },
-      { type: 'image', src: 'assets/gallery/highlights/80.JPG', caption: 'Image 72' },
-      { type: 'image', src: 'assets/gallery/highlights/81.JPG', caption: 'Image 73' },
-      { type: 'image', src: 'assets/gallery/highlights/82.JPG', caption: 'Image 74' },
-      { type: 'image', src: 'assets/gallery/highlights/83.JPG', caption: 'Image 75' },
-      { type: 'image', src: 'assets/gallery/highlights/84.JPG', caption: 'Image 76' },
-      { type: 'image', src: 'assets/gallery/highlights/85.JPG', caption: 'Image 77' },
-      { type: 'image', src: 'assets/gallery/highlights/86.JPG', caption: 'Image 78' },
-      { type: 'image', src: 'assets/gallery/highlights/87.JPG', caption: 'Image 79' },
-      { type: 'image', src: 'assets/gallery/highlights/88.JPG', caption: 'Image 80' },
-      { type: 'image', src: 'assets/gallery/highlights/89.JPG', caption: 'Image 81' },
-      { type: 'image', src: 'assets/gallery/highlights/91.JPG', caption: 'Image 83' },
-      { type: 'image', src: 'assets/gallery/highlights/92.JPG', caption: 'Image 84' },  
-      { type: 'image', src: 'assets/gallery/highlights/93.JPG', caption: 'Image 85' },
-      { type: 'image', src: 'assets/gallery/highlights/94.JPG', caption: 'Image 86' },
-      { type: 'image', src: 'assets/gallery/highlights/95.JPG', caption: 'Image 87' },
-      { type: 'image', src: 'assets/gallery/highlights/96.JPG', caption: 'Image 88' },
-      { type: 'image', src: 'assets/gallery/highlights/97.JPG', caption: 'Image 89' },
-      { type: 'image', src: 'assets/gallery/highlights/98.JPG', caption: 'Image 90' },  
-      { type: 'image', src: 'assets/gallery/highlights/99.JPG', caption: 'Image 91' },
-      { type: 'image', src: 'assets/gallery/highlights/100.JPG', caption: 'Image 92' },
-      { type: 'image', src: 'assets/gallery/highlights/101.JPG', caption: 'Image 93' },
-      { type: 'image', src: 'assets/gallery/highlights/102.JPG', caption: 'Image 94' },
-      { type: 'image', src: 'assets/gallery/highlights/103.JPG', caption: 'Image 95' },
-      { type: 'image', src: 'assets/gallery/highlights/104.JPG', caption: 'Image 96' }, 
-      { type: 'image', src: 'assets/gallery/highlights/105.JPG', caption: 'Image 97' },
-      { type: 'image', src: 'assets/gallery/highlights/145.JPG', caption: 'Image 98' },
-      { type: 'image', src: 'assets/gallery/highlights/107.JPG', caption: 'Image 99' },
-      { type: 'image', src: 'assets/gallery/highlights/108.JPG', caption: 'Image 100' },
-      { type: 'image', src: 'assets/gallery/highlights/109.JPG', caption: 'Image 101' },
-      { type: 'image', src: 'assets/gallery/highlights/110.JPG', caption: 'Image 102' },  
-      { type: 'image', src: 'assets/gallery/highlights/111.JPG', caption: 'Image 103' },
-      { type: 'image', src: 'assets/gallery/highlights/112.JPG', caption: 'Image 104' },
-      { type: 'image', src: 'assets/gallery/highlights/113.JPG', caption: 'Image 105' },
-      { type: 'image', src: 'assets/gallery/highlights/115.JPG', caption: 'Image 107' },
-      { type: 'image', src: 'assets/gallery/highlights/117.JPG', caption: 'Image 109' },
-      { type: 'image', src: 'assets/gallery/highlights/118.JPG', caption: 'Image 110' },
-      { type: 'image', src: 'assets/gallery/highlights/119.JPG', caption: 'Image 111' },
-      { type: 'image', src: 'assets/gallery/highlights/120.JPG', caption: 'Image 112' },
-      { type: 'image', src: 'assets/gallery/highlights/121.JPG', caption: 'Image 113' },
-      { type: 'image', src: 'assets/gallery/highlights/122.JPG', caption: 'Image 114' },  
-      { type: 'image', src: 'assets/gallery/highlights/123.JPG', caption: 'Image 115' },
-      { type: 'image', src: 'assets/gallery/highlights/124.JPG', caption: 'Image 116' },
-      { type: 'image', src: 'assets/gallery/highlights/125.JPG', caption: 'Image 117' },
-      { type: 'image', src: 'assets/gallery/highlights/126.JPG', caption: 'Image 118' },
-      { type: 'image', src: 'assets/gallery/highlights/127.JPG', caption: 'Image 119' },
-      { type: 'image', src: 'assets/gallery/highlights/128.JPG', caption: 'Image 120' },  
-      { type: 'image', src: 'assets/gallery/highlights/129.JPG', caption: 'Image 121' },
-      { type: 'image', src: 'assets/gallery/highlights/130.JPG', caption: 'Image 122' },
-      { type: 'image', src: 'assets/gallery/highlights/131.JPG', caption: 'Image 123' },
-      { type: 'image', src: 'assets/gallery/highlights/132.JPG', caption: 'Image 124' },
-      { type: 'image', src: 'assets/gallery/highlights/133.JPG', caption: 'Image 125' },
-      { type: 'image', src: 'assets/gallery/highlights/134.JPG', caption: 'Image 126' },  
-      { type: 'image', src: 'assets/gallery/highlights/135.JPG', caption: 'Image 127' },
-      { type: 'image', src: 'assets/gallery/highlights/136.JPG', caption: 'Image 128' },
-      { type: 'image', src: 'assets/gallery/highlights/137.JPG', caption: 'Image 129' },
-      { type: 'image', src: 'assets/gallery/highlights/138.JPG', caption: 'Image 130' },
-      { type: 'image', src: 'assets/gallery/highlights/139.JPG', caption: 'Image 131' },
-      { type: 'image', src: 'assets/gallery/highlights/140.JPG', caption: 'Image 132' },  
-      { type: 'image', src: 'assets/gallery/highlights/141.JPG', caption: 'Image 133' },
-      { type: 'image', src: 'assets/gallery/highlights/142.JPG', caption: 'Image 134' },
-      { type: 'image', src: 'assets/gallery/highlights/143.JPG', caption: 'Image 135' },
-      { type: 'image', src: 'assets/gallery/highlights/144.JPG', caption: 'Image 136' },
-      { type: 'image', src: 'assets/gallery/highlights/145.JPG', caption: 'Image 137' },
-      { type: 'image', src: 'assets/gallery/highlights/146.JPG', caption: 'Image 138' },  
-      { type: 'image', src: 'assets/gallery/highlights/147.JPG', caption: 'Image 139' },
-      { type: 'image', src: 'assets/gallery/highlights/148.JPG', caption: 'Image 140' },
-      { type: 'image', src: 'assets/gallery/highlights/149.JPG', caption: 'Image 141' },
-      { type: 'image', src: 'assets/gallery/highlights/150.JPG', caption: 'Image 142' },
-      { type: 'image', src: 'assets/gallery/highlights/151.JPG', caption: 'Image 143' },
-      { type: 'image', src: 'assets/gallery/highlights/152.JPG', caption: 'Image 144' },  
-      { type: 'image', src: 'assets/gallery/highlights/153.JPG', caption: 'Image 145' },
-      { type: 'image', src: 'assets/gallery/highlights/154.JPG', caption: 'Image 146' },
-      { type: 'image', src: 'assets/gallery/highlights/155.JPG', caption: 'Image 147' },  
-    ];
+    (async function initGallery() {
+      const galleryGrid = document.querySelector('.gallery-grid');
+      const galleryStatus = document.getElementById('gallery-status');
+      const searchInput = document.getElementById('gallery-search');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxVideo = document.getElementById('lightbox-video');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const closeBtn = document.querySelector('.lightbox-close');
+      let lightboxTrigger = null;
+      let galleryItems;
 
-    // Populate gallery
-    const galleryGrid = document.querySelector('.gallery-grid');
-    
-    galleryItems.forEach((item, index) => {
-      const galleryItem = document.createElement('div');
-      galleryItem.className = 'gallery-item';
-      galleryItem.setAttribute('data-index', index);
-      
-      if (item.type === 'image') {
-        galleryItem.innerHTML = `
-          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" 
-               data-src="${item.src}" 
-               alt="${item.caption}" 
-               class="gallery-img loading"
-               loading="lazy"
-               onload="this.classList.remove('loading'); this.classList.add('loaded');">
-        `;
-      } else if (item.type === 'video') {
-        galleryItem.innerHTML = `
-          <video class="gallery-video" controls preload="none">
-            <source src="${item.src}" type="video/mp4">
-          </video>
-        `;
-      }
-      
-      galleryGrid.appendChild(galleryItem);
-    });
-
-    // Intersection Observer for lazy loading
-    const imageObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const img = entry.target;
-          img.src = img.dataset.src;
-          observer.unobserve(img);
+      try {
+        const response = await fetch('gallery-manifest.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Gallery manifest request failed: ' + response.status);
+        galleryItems = await response.json();
+        if (!Array.isArray(galleryItems) || galleryItems.some(item =>
+          !item || item.type !== 'image' || typeof item.src !== 'string' || typeof item.caption !== 'string'
+        )) {
+          throw new Error('Gallery manifest has an invalid format.');
         }
-      });
-    });
+      } catch (error) {
+        console.error('Unable to load gallery photos:', error);
+        galleryStatus.textContent = 'Photos could not be loaded. Please try again later.';
+        return;
+      }
 
-    document.querySelectorAll('img[data-src]').forEach(img => {
-      imageObserver.observe(img);
-    });
+      if (galleryItems.length === 0) {
+        galleryStatus.textContent = 'No photos have been added yet.';
+        return;
+      }
 
-    // Lightbox functionality
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxVideo = document.getElementById('lightbox-video');
-    const lightboxCaption = document.getElementById('lightbox-caption');
-    const closeBtn = document.querySelector('.lightbox-close');
-    
-    document.querySelectorAll('.gallery-item').forEach(item => {
-      item.addEventListener('click', function() {
-        const index = this.getAttribute('data-index');
-        const galleryItem = galleryItems[index];
-        
-        if (galleryItem.type === 'image') {
+      const galleryCards = galleryItems.map((item, index) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'gallery-item';
+        card.dataset.index = String(index);
+        card.dataset.search = item.caption.toLocaleLowerCase();
+        card.setAttribute('aria-label', 'Open ' + item.caption);
+
+        const image = document.createElement('img');
+        image.className = 'gallery-img loading';
+        image.dataset.src = item.src;
+        image.alt = item.caption;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.addEventListener('load', () => {
+          image.classList.remove('loading');
+          image.classList.add('loaded');
+        });
+        image.addEventListener('error', () => {
+          image.classList.remove('loading');
+          image.classList.add('loaded');
+          image.alt = 'Could not load ' + item.caption;
+        });
+
+        card.appendChild(image);
+        card.addEventListener('click', () => {
+          lightboxTrigger = card;
+          lightboxImg.src = item.src;
+          lightboxImg.alt = item.caption;
           lightboxImg.style.display = 'block';
           lightboxVideo.style.display = 'none';
-          lightboxImg.src = galleryItem.src;
-        } else if (galleryItem.type === 'video') {
-          lightboxImg.style.display = 'none';
-          lightboxVideo.style.display = 'block';
-          lightboxVideo.src = galleryItem.src;
-        }
-        
-        lightboxCaption.textContent = galleryItem.caption;
-        lightbox.classList.add('active');
+          lightboxCaption.textContent = item.caption;
+          lightbox.classList.add('active');
+          lightbox.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+          closeBtn.focus();
+        });
+        galleryGrid.appendChild(card);
+        return card;
       });
-    });
-    
-    closeBtn.addEventListener('click', function() {
-      lightbox.classList.remove('active');
-      lightboxVideo.pause();
-    });
-    
-    lightbox.addEventListener('click', function(e) {
-      if (e.target === lightbox) {
-        lightbox.classList.remove('active');
-        lightboxVideo.pause();
+
+      const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const image = entry.target;
+            image.src = image.dataset.src;
+            observer.unobserve(image);
+          }
+        });
+      }, { rootMargin: '200px' });
+
+      galleryGrid.querySelectorAll('img[data-src]').forEach(image => imageObserver.observe(image));
+
+      function updateGalleryStatus() {
+        const visibleCount = galleryCards.filter(card => !card.hidden).length;
+        const searchTerm = searchInput.value.trim();
+        if (searchTerm) {
+          galleryStatus.textContent = visibleCount
+            ? 'Showing ' + visibleCount + ' of ' + galleryItems.length + ' photos'
+            : 'No photos match your search.';
+        } else {
+          galleryStatus.textContent = 'Showing ' + galleryItems.length + (galleryItems.length === 1 ? ' photo' : ' photos');
+        }
       }
-    });
-    
+
+      searchInput.addEventListener('input', () => {
+        const searchTerm = searchInput.value.trim().toLocaleLowerCase();
+        galleryCards.forEach(card => {
+          card.hidden = !card.dataset.search.includes(searchTerm);
+        });
+        updateGalleryStatus();
+      });
+      updateGalleryStatus();
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        lightbox.setAttribute('aria-hidden', 'true');
+        lightboxVideo.pause();
+        document.body.style.overflow = '';
+        if (lightboxTrigger) lightboxTrigger.focus();
+      }
+
+      closeBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', event => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && lightbox.classList.contains('active')) closeLightbox();
+      });
+    })();
+
     // Add floating animation to personality tags
     const tags = document.querySelectorAll('.personality-tag');
     tags.forEach(tag => {
