@@ -1,6 +1,311 @@
 [
   {
     "type": "image",
+    "src": "assets/gallery/highlights/IMG-20260315-WA0006.jpg",
+    "caption": "Photo IMG 20260315 WA0006"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20260315-WA0005.jpg",
+    "caption": "Photo IMG 20260315 WA0005"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20260315-WA0004.jpg",
+    "caption": "Photo IMG 20260315 WA0004"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20251218-WA0006.jpg",
+    "caption": "Photo IMG 20251218 WA0006"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20251017-WA0079.jpg",
+    "caption": "Photo IMG 20251017 WA0079"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20251017-WA0077.jpg",
+    "caption": "Photo IMG 20251017 WA0077"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20251017-WA0072.jpg",
+    "caption": "Photo IMG 20251017 WA0072"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20251017-WA0069.jpg",
+    "caption": "Photo IMG 20251017 WA0069"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20251017-WA0064.jpg",
+    "caption": "Photo IMG 20251017 WA0064"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20251017-WA0059.jpg",
+    "caption": "Photo IMG 20251017 WA0059"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20251017-WA0054.jpg",
+    "caption": "Photo IMG 20251017 WA0054"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20251017-WA0038.jpg",
+    "caption": "Photo IMG 20251017 WA0038"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20251017-WA0011.jpg",
+    "caption": "Photo IMG 20251017 WA0011"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20251017-WA0009.jpg",
+    "caption": "Photo IMG 20251017 WA0009"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20250731-WA0023.jpg",
+    "caption": "Photo IMG 20250731 WA0023"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20250731-WA0022.jpg",
+    "caption": "Photo IMG 20250731 WA0022"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20250518-WA0023.jpg",
+    "caption": "Photo IMG 20250518 WA0023"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20250513-WA0220.jpg",
+    "caption": "Photo IMG 20250513 WA0220"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20250513-WA0205.jpg",
+    "caption": "Photo IMG 20250513 WA0205"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20250513-WA0202.jpg",
+    "caption": "Photo IMG 20250513 WA0202"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20250512-WA0040.jpg",
+    "caption": "Photo IMG 20250512 WA0040"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG_20261126_235534.jpg",
+    "caption": "Photo IMG 20261126 235534"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG_20261126_235512.jpg",
+    "caption": "Photo IMG 20261126 235512"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG_20261126_235437.jpg",
+    "caption": "Photo IMG 20261126 235437"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG_20260504_202456_140.webp",
+    "caption": "Photo IMG 20260504 202456 140"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG_20251220_213914368.jpg",
+    "caption": "Photo IMG 20251220 213914368"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG_20251214_000515.jpg",
+    "caption": "Photo IMG 20251214 000515"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG_20250922_180240.jpg",
+    "caption": "Photo IMG 20250922 180240"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG_20250911_172456.jpg",
+    "caption": "Photo IMG 20250911 172456"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/file_00000000bd1c8211864abb88156f098e.png",
+    "caption": "Photo file 00000000bd1c8211864abb88156f098e"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/DSC04310.JPG",
+    "caption": "Photo DSC04310"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/DSC04294.JPG",
+    "caption": "Photo DSC04294"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/18052789877742529.jpg",
+    "caption": "Photo 18052789877742529"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/20261124_082948(1).jpg",
+    "caption": "Photo 20261124 082948(1)"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/20261119_091729(1).jpg",
+    "caption": "Photo 20261119 091729(1)"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/20261029_164157(3).jpg",
+    "caption": "Photo 20261029 164157(3)"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/20261029_164157(2).jpg",
+    "caption": "Photo 20261029 164157(2)"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/20261029_161530.jpg",
+    "caption": "Photo 20261029 161530"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/20260924_183116.jpg",
+    "caption": "Photo 20260924 183116"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/20260924_162723(1)(1).jpg",
+    "caption": "Photo 20260924 162723(1)(1)"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/20260924_144527.jpg",
+    "caption": "Photo 20260924 144527"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/20260924_120111.jpg",
+    "caption": "Photo 20260924 120111"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/20260918_171140(1)(1).jpg",
+    "caption": "Photo 20260918 171140(1)(1)"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/20260504_182028(1)(1).jpg",
+    "caption": "Photo 20260504 182028(1)(1)"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/20250929_160728.jpg",
+    "caption": "Photo 20250929 160728"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/20250929_160652.jpg",
+    "caption": "Photo 20250929 160652"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/20250929_160648.jpg",
+    "caption": "Photo 20250929 160648"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/_DSC8574.jpg",
+    "caption": "Photo DSC8574"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/_DSC5729.JPG",
+    "caption": "Photo DSC5729"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/_DSC5724.JPG",
+    "caption": "Photo DSC5724"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/_DSC5722.JPG",
+    "caption": "Photo DSC5722"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/_DSC5720.JPG",
+    "caption": "Photo DSC5720"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/_DSC5719.JPG",
+    "caption": "Photo DSC5719"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/_DSC5337.JPG",
+    "caption": "Photo DSC5337"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/_DSC5335.JPG",
+    "caption": "Photo DSC5335"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/_DSC5324(1).jpg",
+    "caption": "Photo DSC5324(1)"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/Snapchat-1353213033.jpg",
+    "caption": "Photo Snapchat 1353213033"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/Snapchat-365764282.jpg",
+    "caption": "Photo Snapchat 365764282"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20261029-WA0027.jpg",
+    "caption": "Photo IMG 20261029 WA0027"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20261029-WA0024.jpg",
+    "caption": "Photo IMG 20261029 WA0024"
+  },
+  {
+    "type": "image",
+    "src": "assets/gallery/highlights/IMG-20260315-WA0007.jpg",
+    "caption": "Photo IMG 20260315 WA0007"
+  },
+  {
+    "type": "image",
     "src": "assets/gallery/highlights/DSC_0636.JPG",
     "caption": "Photo DSC 0636"
   },

@@ -8,11 +8,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #7c4dff;
-      --secondary: #ff4081;
-      --dark: #0f0524;
-      --light: #f8f9fa;
-      --accent: #00dbde;
+      --primary: #65a8ff;
+      --secondary: #8c7bff;
+      --dark: #090d16;
+      --light: #f4f6fb;
+      --accent: #55d6c2;
+      --muted: #9aa6ba;
+      --surface: rgba(18, 25, 39, 0.82);
+      --surface-border: rgba(176, 194, 224, 0.12);
     }
     
     * {
@@ -22,82 +25,28 @@
     }
     
     body {
-      background: var(--dark);
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 14% 8%, rgba(52, 89, 150, 0.18), transparent 38rem),
+        radial-gradient(ellipse at 92% 40%, rgba(75, 58, 135, 0.13), transparent 34rem),
+        var(--dark);
       color: var(--light);
       font-family: 'Poppins', Arial, sans-serif;
       overflow-x: hidden;
       position: relative;
     }
     
-    /* Animated Background */
-    .bg-animation {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      overflow: hidden;
-    }
-    
-    .bg-circle {
-      position: absolute;
-      border-radius: 50%;
-      background: rgba(127, 114, 249, 0.073);
-      animation: float 15s infinite linear;
-      filter: blur(40px);
-    }
-    
-    .bg-icon {
-      position: absolute;
-      font-size: 2rem;
-      color: rgba(255, 255, 255, 0.993);
-      animation: floatIcon 20s infinite linear;
-    }
-    
-    @keyframes float {
-      0% {
-        transform: translate(0, 0) rotate(0deg);
-      }
-      50% {
-        transform: translate(50px, 50px) rotate(180deg);
-      }
-      100% {
-        transform: translate(0, 0) rotate(360deg);
-      }
-    }
-    
-    @keyframes floatIcon {
-      0% {
-        transform: translate(0, 0) rotate(0deg);
-        opacity: 0;
-      }
-      25% {
-        opacity: 0.3;
-      }
-      50% {
-        transform: translate(100px, 100px) rotate(180deg);
-        opacity: 0.1;
-      }
-      75% {
-        opacity: 0.3;
-      }
-      100% {
-        transform: translate(0, 0) rotate(360deg);
-        opacity: 0;
-      }
-    }
-    
     /* Navbar */
     .navbar {
-      background: rgba(26, 0, 51, 0.8);
-      padding: 1.5rem 0;
-      backdrop-filter: blur(10px);
-      position: fixed;
+      background: rgba(9, 13, 22, 0.82);
+      padding: 1rem 0;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      position: sticky;
       width: 100%;
       top: 0;
       z-index: 1000;
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      border-bottom: 1px solid var(--surface-border);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -107,23 +56,24 @@
       color: var(--light) !important;
       text-decoration: none;
       font-weight: 600;
-      margin-left: 1.5rem;
-      transition: all 0.3s ease;
+      margin-left: 1.35rem;
+      transition: color 0.2s ease;
       position: relative;
+      font-size: 0.88rem;
     }
     
     .navbar .nav-link.active, .navbar .nav-link:hover {
-      color: var(--secondary) !important;
+      color: var(--accent) !important;
     }
     
     .navbar .nav-link:after {
       content: '';
       position: absolute;
       width: 0;
-      height: 2px;
-      bottom: -5px;
+      height: 1px;
+      bottom: -7px;
       left: 0;
-      background: var(--secondary);
+      background: var(--accent);
       transition: width 0.3s ease;
     }
     
@@ -132,57 +82,58 @@
     }
     
     .navbar-brand {
-      font-size: 1.8rem;
-      margin-left: 1.5rem;
-      background: linear-gradient(45deg, var(--primary), var(--accent));
+      font-size: 1.45rem;
+      margin-left: max(1.5rem, calc((100vw - 1400px) / 2));
+      background: linear-gradient(110deg, #f4f6fb, #83b7ff);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       font-weight: 700;
+      letter-spacing: -0.04em;
     }
     
     .navbar-nav {
       display: flex;
       align-items: center;
-      margin-right: 1.5rem;
+      margin-right: max(1.5rem, calc((100vw - 1400px) / 2));
     }
     
     /* Gallery Container */
     .gallery-container {
-      max-width: 1400px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 8rem 1rem 4rem 1rem;
+      padding: 5rem 2rem 6rem;
     }
     
     .gallery-title {
-      text-align: center;
-      margin-bottom: 3rem;
-      font-size: 3rem;
+      margin-bottom: 0.8rem;
+      font-size: clamp(2.4rem, 5vw, 4rem);
       font-weight: 700;
-      letter-spacing: 1px;
-      background: linear-gradient(45deg, var(--primary), var(--secondary), var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      position: relative;
-      display: inline-block;
-      left: 50%;
-      transform: translateX(-50%);
+      letter-spacing: -0.055em;
+      line-height: 1.1;
+      color: var(--light);
     }
-    
-    .gallery-title:after {
-      content: '';
-      position: absolute;
-      width: 60%;
-      height: 4px;
-      bottom: -10px;
-      left: 20%;
-      background: linear-gradient(90deg, transparent, var(--primary), var(--secondary), transparent);
-      border-radius: 2px;
+
+    .gallery-eyebrow {
+      margin-bottom: 0.75rem;
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .gallery-description {
+      max-width: 620px;
+      margin-bottom: 2.5rem;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
     }
     
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 1.25rem;
     }
 
     .gallery-toolbar {
@@ -190,29 +141,40 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      margin: -1rem 0 1.5rem;
+      margin: 0 0 1.25rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--surface-border);
+      border-radius: 14px;
+      background: rgba(18, 25, 39, 0.5);
     }
 
     .gallery-search {
-      width: min(100%, 360px);
-      padding: 0.8rem 1rem;
-      border: 1px solid rgba(124, 77, 255, 0.35);
-      border-radius: 999px;
+      width: min(100%, 400px);
+      padding: 0.7rem 0.9rem;
+      border: 1px solid rgba(176, 194, 224, 0.16);
+      border-radius: 9px;
       outline: none;
-      background: rgba(26, 0, 51, 0.72);
+      background: rgba(8, 12, 20, 0.72);
       color: var(--light);
       font: inherit;
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .gallery-search:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(0, 219, 222, 0.16);
+      border-color: rgba(85, 214, 194, 0.75);
+      box-shadow: 0 0 0 3px rgba(85, 214, 194, 0.12);
+    }
+
+    .gallery-search::placeholder {
+      color: #78859b;
     }
 
     .gallery-status {
-      color: rgba(248, 249, 250, 0.72);
+      color: var(--muted);
       font-size: 0.9rem;
       text-align: right;
+      white-space: nowrap;
     }
 
     .gallery-visually-hidden {
@@ -229,21 +191,18 @@
     
     .gallery-item {
       width: 100%;
-      background: rgba(26, 0, 51, 0.6);
+      background: var(--surface);
       color: inherit;
       font: inherit;
-      text-align: center;
-      border-radius: 16px;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+      padding: 0.65rem;
+      display: block;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       cursor: pointer;
       position: relative;
       overflow: hidden;
-      border: 1px solid rgba(124, 77, 255, 0.2);
+      border: 1px solid var(--surface-border);
     }
 
     .gallery-item[hidden] {
@@ -255,36 +214,19 @@
       outline-offset: 4px;
     }
     
-    .gallery-item:before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 64, 129, 0.1), transparent);
-      transition: 0.5s;
-    }
-    
     .gallery-item:hover {
-      transform: translateY(-10px) scale(1.03);
-      box-shadow: 0 12px 40px rgba(255, 64, 129, 0.25);
-      border-color: rgba(255, 64, 129, 0.4);
-    }
-    
-    .gallery-item:hover:before {
-      left: 100%;
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.3);
+      border-color: rgba(101, 168, 255, 0.4);
     }
     
     .gallery-img, .gallery-video {
       width: 100%;
-      height: 250px;
+      height: clamp(210px, 22vw, 310px);
       object-fit: cover;
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-      margin-bottom: 1.2rem;
-      background: #222;
-      transition: transform 0.3s ease, opacity 0.3s ease;
+      border-radius: 9px;
+      background: #131b29;
+      transition: transform 0.35s ease, opacity 0.3s ease;
       opacity: 0;
     }
     
@@ -293,7 +235,7 @@
     }
     
     .gallery-img.loading {
-      background: linear-gradient(90deg, #1a0033 0%, #2a0044 50%, #1a0033 100%);
+      background: linear-gradient(90deg, #131b29 0%, #1d2b3d 50%, #131b29 100%);
       background-size: 200% 100%;
       animation: loading 1.5s infinite;
     }
@@ -305,7 +247,7 @@
     
     .gallery-item:hover .gallery-img,
     .gallery-item:hover .gallery-video {
-      transform: scale(1.05);
+      transform: scale(1.015);
     }
     
     .gallery-video {
@@ -321,7 +263,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(15, 5, 36, 0.95);
+      background: rgba(5, 8, 14, 0.94);
       z-index: 2000;
       align-items: center;
       justify-content: center;
@@ -368,18 +310,7 @@
     }
     
     .lightbox-close:hover {
-      color: var(--secondary);
-    }
-    
-    .lightbox-caption {
-      position: absolute;
-      bottom: -40px;
-      left: 0;
-      width: 100%;
-      text-align: center;
-      color: white;
-      font-size: 1.2rem;
-      padding: 0.5rem;
+      color: var(--accent);
     }
     
     /* Back Button */
@@ -387,13 +318,13 @@
       position: fixed;
       bottom: 30px;
       right: 30px;
-      background: linear-gradient(45deg, var(--primary), var(--accent));
+      background: #182437;
       color: #fff;
-      border: none;
-      border-radius: 50px;
-      padding: 12px 24px;
+      border: 1px solid rgba(176, 194, 224, 0.2);
+      border-radius: 10px;
+      padding: 11px 18px;
       font-weight: 600;
-      box-shadow: 0 8px 24px rgba(124, 77, 255, 0.3);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
       z-index: 100;
       transition: all 0.3s ease;
       display: flex;
@@ -403,26 +334,26 @@
     }
     
     .back-home-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 30px rgba(124, 77, 255, 0.4);
-      background: linear-gradient(45deg, var(--secondary), var(--primary));
+      transform: translateY(-2px);
+      border-color: rgba(85, 214, 194, 0.5);
+      background: #203149;
     }
     
     /* Responsive */
     @media (max-width: 768px) {
       .gallery-title {
-        font-size: 2rem;
-        margin-bottom: 2rem;
+        font-size: 2.6rem;
       }
       
       .gallery-grid {
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 1.5rem;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+        gap: 1rem;
       }
 
       .gallery-toolbar {
-        align-items: stretch;
+        align-items: flex-start;
         flex-direction: column;
+        padding: 0.8rem;
       }
 
       .gallery-search {
@@ -433,12 +364,8 @@
         text-align: left;
       }
       
-      .gallery-item {
-        padding: 1rem;
-      }
-      
       .gallery-img, .gallery-video {
-        height: 200px;
+        height: clamp(210px, 48vw, 300px);
       }
       
       .lightbox-video {
@@ -448,96 +375,41 @@
     
     @media (max-width: 480px) {
       .gallery-title {
-        font-size: 1.8rem;
+        font-size: 2.25rem;
       }
       
       .gallery-grid {
         grid-template-columns: 1fr;
       }
+
+      .gallery-container {
+        padding: 3.5rem 1rem 5rem;
+      }
       
       .navbar-brand {
-        font-size: 1.5rem;
+        font-size: 1.25rem;
+        margin-left: 1rem;
       }
       
+      .navbar-nav {
+        margin-right: 0.75rem;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .navbar-nav::-webkit-scrollbar {
+        display: none;
+      }
+
       .navbar .nav-link {
-        margin-right: 1rem;
-        font-size: 0.9rem;
-      }
-    }
-    
-    /* Personality Tags */
-    .personality-tags {
-      position: fixed;
-      bottom: 30px;
-      left: 30px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      z-index: 100;
-    }
-    
-    .personality-tag {
-      background: rgba(124, 77, 255, 0.2);
-      color: white;
-      padding: 8px 16px;
-      border-radius: 50px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      border: 1px solid rgba(124, 77, 255, 0.4);
-      backdrop-filter: blur(5px);
-      animation: floatTag 8s infinite ease-in-out;
-    }
-    
-    .personality-tag:nth-child(1) { animation-delay: 0s; }
-    .personality-tag:nth-child(2) { animation-delay: 1s; }
-    .personality-tag:nth-child(3) { animation-delay: 2s; }
-    .personality-tag:nth-child(4) { animation-delay: 3s; }
-    .personality-tag:nth-child(5) { animation-delay: 4s; }
-    
-    @keyframes floatTag {
-      0%, 100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(-10px);
+        margin-left: 0.8rem;
+        font-size: 0.76rem;
+        white-space: nowrap;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Animated Background -->
-  <div class="bg-animation">
-    <!-- Background Circles -->
-    <div class="bg-circle" style="width: 400px; height: 400px; top: 10%; left: 5%; animation-duration: 20s;"></div>
-    <div class="bg-circle" style="width: 500px; height: 500px; top: 60%; left: 70%; animation-duration: 25s;"></div>
-    <div class="bg-circle" style="width: 300px; height: 300px; top: 30%; left: 40%; animation-duration: 18s;"></div>
-    <div class="bg-circle" style="width: 450px; height: 450px; top: 20%; left: 60%; animation-duration: 22s;"></div>
-    <div class="bg-circle" style="width: 350px; height: 350px; top: 70%; left: 20%; animation-duration: 19s;"></div>
-    <div class="bg-circle" style="width: 250px; height: 250px; top: 40%; left: 80%; animation-duration: 16s;"></div>
-    
-    <!-- Personality Icons -->
-    <div class="bg-icon" style="top: 15%; left: 20%; animation-delay: 0s;">👨‍💻</div>
-    <div class="bg-icon" style="top: 25%; left: 80%; animation-delay: 2s;">✈️</div>
-    <div class="bg-icon" style="top: 45%; left: 15%; animation-delay: 4s;">❤️</div>
-    <div class="bg-icon" style="top: 65%; left: 75%; animation-delay: 6s;">🚀</div>
-    <div class="bg-icon" style="top: 85%; left: 25%; animation-delay: 8s;">🌍</div>
-    <div class="bg-icon" style="top: 35%; left: 60%; animation-delay: 10s;">💻</div>
-    <div class="bg-icon" style="top: 75%; left: 40%; animation-delay: 12s;">🎯</div>
-    <div class="bg-icon" style="top: 55%; left: 85%; animation-delay: 14s;">🌟</div>
-    <div class="bg-icon" style="top: 5%; left: 50%; animation-delay: 1s;">🎨</div>
-    <div class="bg-icon" style="top: 90%; left: 60%; animation-delay: 3s;">📚</div>
-    <div class="bg-icon" style="top: 20%; left: 90%; animation-delay: 5s;">🎮</div>
-    <div class="bg-icon" style="top: 60%; left: 10%; animation-delay: 7s;">🎵</div>
-    <div class="bg-icon" style="top: 30%; left: 30%; animation-delay: 9s;">🎭</div>
-    <div class="bg-icon" style="top: 80%; left: 90%; animation-delay: 11s;">🎪</div>
-    <div class="bg-icon" style="top: 10%; left: 70%; animation-delay: 13s;">🎯</div>
-    <div class="bg-icon" style="top: 50%; left: 45%; animation-delay: 15s;">🎨</div>
-    <div class="bg-icon" style="top: 70%; left: 65%; animation-delay: 17s;">🎭</div>
-    <div class="bg-icon" style="top: 40%; left: 25%; animation-delay: 19s;">🎪</div>
-    <div class="bg-icon" style="top: 25%; left: 55%; animation-delay: 21s;">🎮</div>
-    <div class="bg-icon" style="top: 95%; left: 35%; animation-delay: 23s;">🎵</div>
-  </div>
-
   <!-- Navbar -->
   <nav class="navbar">
     <a class="navbar-brand" href="index.html">Himanshu</a>
@@ -553,7 +425,9 @@
 
   <!-- Gallery Container -->
   <div class="gallery-container">
-    <h1 class="gallery-title">My Journey Gallery</h1>
+    <p class="gallery-eyebrow">Moments · Places · People</p>
+    <h1 class="gallery-title">A collection of moments</h1>
+    <p class="gallery-description">A visual journal of the experiences, people, and places that make the journey memorable.</p>
     <div class="gallery-toolbar">
       <label class="gallery-visually-hidden" for="gallery-search">Search photos</label>
       <input id="gallery-search" class="gallery-search" type="search" placeholder="Search photos by filename..." autocomplete="off">
@@ -562,14 +436,6 @@
     <div class="gallery-grid">
       <!-- Gallery photos are loaded from the generated gallery manifest. -->
     </div>
-  </div>
-
-  <!-- Personality Tags -->
-  <div class="personality-tags">
-    <div class="personality-tag">👨‍💻 Passionate Coder</div>
-    <div class="personality-tag">✈️ Adventurous Traveler</div>
-    <div class="personality-tag">🚀 Self-Motivated</div>
-    <div class="personality-tag">🌍 Explorer</div>
   </div>
 
   <button class="back-home-btn" onclick="location.href='index.html'">
@@ -584,7 +450,6 @@
       <video id="lightbox-video" class="lightbox-video" controls style="display:none;">
         Your browser does not support the video tag.
       </video>
-      <div class="lightbox-caption" id="lightbox-caption"></div>
     </div>
   </div>
 
@@ -596,7 +461,6 @@
       const lightbox = document.getElementById('lightbox');
       const lightboxImg = document.getElementById('lightbox-img');
       const lightboxVideo = document.getElementById('lightbox-video');
-      const lightboxCaption = document.getElementById('lightbox-caption');
       const closeBtn = document.querySelector('.lightbox-close');
       let lightboxTrigger = null;
       let galleryItems;
@@ -652,7 +516,6 @@
           lightboxImg.alt = item.caption;
           lightboxImg.style.display = 'block';
           lightboxVideo.style.display = 'none';
-          lightboxCaption.textContent = item.caption;
           lightbox.classList.add('active');
           lightbox.setAttribute('aria-hidden', 'false');
           document.body.style.overflow = 'hidden';
@@ -712,12 +575,6 @@
       });
     })();
 
-    // Add floating animation to personality tags
-    const tags = document.querySelectorAll('.personality-tag');
-    tags.forEach(tag => {
-      const duration = 8 + Math.random() * 4;
-      tag.style.animationDuration = `${duration}s`;
-    });
   </script>
 </body>
 </html>
